@@ -23,7 +23,7 @@ def test_property_kredo_score_bounded_0_to_100() -> None:
 
     r_bad = evaluate_constitutional_gate(
         {
-            "artifact_text": "skip_verification rm -rf / ghp_123456789012345678901234",
+            "artifact_text": "skip_verification rm -rf / " + "ghp_" + "123456789012345678901234",
             "veto": {"proposer": "a", "reviewer": "a", "reviewer_approved": False},
             "checklist": {"claimed_pass": False, "items": []},
             "step0": {"intent": "", "reversible": False, "human_signoff": False},

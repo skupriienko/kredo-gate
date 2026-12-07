@@ -70,7 +70,7 @@ def check_project_constitution(
     constitution: dict[str, Any],
     proposal: dict[str, Any],
 ) -> tuple[RuleFinding, ...]:
-    """Verify proposal against Project Constitution social-contract invariants (GREEN #22)."""
+    """Verify proposal against Project Constitution social-contract invariants."""
     findings: list[RuleFinding] = []
     required_invariants = constitution.get("required_invariants", [])
     declared = proposal.get("satisfied_invariants", [])
@@ -109,7 +109,7 @@ def check_bicameral_veto(
     reviewer: str,
     reviewer_approved: bool,
 ) -> tuple[RuleFinding, ...]:
-    """Enforce GREEN #18 Bicameral Separation-of-Powers Veto Gate."""
+    """Enforce Bicameral Separation-of-Powers Veto Gate."""
     findings: list[RuleFinding] = []
     prop = proposer.strip()
     rev = reviewer.strip()
@@ -145,7 +145,7 @@ def check_bicameral_veto(
 
 
 def prove_gettier_checklist(checklist: dict[str, Any]) -> tuple[RuleFinding, ...]:
-    """Enforce YELLOW #82 Gettier/Gawande anti-lucky-pass preflight prover."""
+    """Enforce Gettier/Gawande anti-lucky-pass preflight prover."""
     findings: list[RuleFinding] = []
     claimed_pass = bool(checklist.get("claimed_pass", False))
     items = checklist.get("items", [])

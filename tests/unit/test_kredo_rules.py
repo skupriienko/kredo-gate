@@ -52,7 +52,7 @@ def test_valid_constitutional_gate_allows() -> None:
 
 def test_kredo_v8_and_bicameral_veto_helpers() -> None:
     assert lint_kredo_v8("clean code") == ()
-    assert len(lint_kredo_v8("token = ghp_123456789012345678901234")) == 1
+    assert len(lint_kredo_v8("token = " + "ghp_" + "123456789012345678901234")) == 1
     assert check_bicameral_veto("squad-1", "qa-gate", True) == ()
     assert len(check_bicameral_veto("squad-1", "squad-1", True)) == 1
 
