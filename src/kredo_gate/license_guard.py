@@ -1,4 +1,4 @@
-"""Open-source Apache-2.0 license status helper for kredo-constitution-veto-gate."""
+"""Open-source Apache-2.0 license status helper for kredo-gate."""
 
 from __future__ import annotations
 

@@ -1,60 +1,107 @@
-# kredo-constitution-veto-gate
+# kredo-gate
 
-[![CI](https://github.com/skupriienko/kredo-constitution-veto-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/kredo-constitution-veto-gate/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-brightgreen.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
+![Version](https://img.shields.io/badge/version-0.1.1-blue.svg) [![CI](https://github.com/skupriienko/kredo-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/kredo-gate/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
-Constitutional governance gate: KREDO-LINTER v8.0, Project Constitution charter verifier, Bicameral Veto Gate, Gettier/Gawande preflight checklist, and Gracian-Valet Step-0 alignment.
-
-## Why It Exists
-
-Autonomous agents and CI pipelines need hard, deterministic constitutional boundaries before irreversible actions execute. `kredo-constitution-veto-gate` implements a 5-pillar governance gate with zero runtime dependencies.
-
-## First-Principles Architecture
-
-- **KREDO-LINTER v8.0 (`engine.py`)**: Enforces policy rules (`lint_kredo_v8`) returning typed `RuleFinding` diagnostics.
-- **Project Constitution & Bicameral Veto Gate**: Verifies charter invariants (`check_project_constitution`) and enforces two-chamber approval (`check_bicameral_veto`) for high-risk `GateDecision` transitions.
-- **Gettier/Gawande Preflight & Gracian-Valet Step-0**: Proves justified-true-belief evidence (`prove_gettier_checklist`), checks Step-0 alignment (`check_gracian_step0`), and aggregates into `evaluate_constitutional_gate`.
+Autonomous agents and CI pipelines can trigger irreversible changes when policy checks are advisory or self-approved. `kredo-gate` enforces deterministic constitutional boundaries before execution: KREDO-LINTER v8.0 rules, charter verification, a bicameral proposer/reviewer veto gate, Gettier preflight evidence checks, and Step-0 alignment.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/kredo-constitution-veto-gate.git"
+pip install -e . --no-build-isolation --no-deps
 ```
 
-## CLI Quickstart
+## Verified Quickstart
 
-Available subcommands: `checklist`, `evaluate`, `kredo-lint`, `license`, `veto`
-
-```bash
-kredo-constitution-veto-gate --help
-kredo-constitution-veto-gate evaluate --help
-```
-
-## Python API Quickstart
+### Python API (`examples/quickstart.py`)
 
 ```python
-from kredo_constitution_veto_gate import lint_kredo_v8
+"""Quickstart example for kredo-gate."""
+from kredo_gate import (
+    GateDecision,
+    check_bicameral_veto,
+    evaluate_constitutional_gate,
+    lint_kredo_v8,
+    prove_gettier_checklist,
+)
 
-findings = lint_kredo_v8("Always verify checksums before deployment.")
-print(findings)
+
+def main() -> None:
+    findings = lint_kredo_v8("Always verify checksums before deployment.")
+    assert isinstance(findings, tuple)
+
+    veto = check_bicameral_veto(proposer="agent-a", reviewer="agent-b", reviewer_approved=True)
+    assert veto == ()
+
+    checklist = prove_gettier_checklist({"evidence": ["ci-pass"], "verified": True, "reversible": True})
+    assert isinstance(checklist, tuple)
+
+    report = evaluate_constitutional_gate({
+        "text": "Verify checksums and run tests.",
+        "proposer": "agent-a",
+        "reviewer": "agent-b",
+        "reviewer_approved": True,
+        "checklist": {"evidence": ["ci-pass"], "verified": True},
+        "constitution": {"require_tests": True},
+        "proposal": {"require_tests": True},
+        "step0": {"goal": "safe release", "reversible": True},
+    })
+    assert isinstance(report.decision, GateDecision)
+    print("kredo-gate quickstart passed:", report.decision.value, report.kredo_score)
+
+
+if __name__ == "__main__":
+    main()
 ```
 
-## MCP Server Configuration
+Run the verified example:
 
-Expose this toolkit over stdio JSON-RPC 2.0 (`MCP 2026-07-28`) via `kredo-constitution-veto-gate-mcp`.
+```bash
+python examples/quickstart.py
+```
 
-Available MCP tools: `evaluate_constitutional_gate`, `lint_kredo_v8`, `check_bicameral_veto`, `prove_gettier_checklist`, `check_license_status`
+### CLI
+
+```bash
+kredo-gate --help
+```
+
+Available subcommands: `evaluate`, `kredo-lint`, `veto`, `checklist`, `license`
+
+### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "kredo-constitution-veto-gate": {
-      "command": "kredo-constitution-veto-gate-mcp",
+    "kredo-gate": {
+      "command": "kredo-gate-mcp",
       "args": []
     }
   }
 }
 ```
 
+## Technical Architecture & Specialist Reference
+
+Full technical specification: [docs/spec.md](docs/spec.md)
+
+- `engine.py` — 5-pillar governance engine (`lint_kredo_v8`, `check_project_constitution`, `check_bicameral_veto`, `prove_gettier_checklist`, `check_gracian_step0`, `evaluate_constitutional_gate`).
+- `models.py` — Typed `GateDecision`, `GovernanceReport`, `RuleFinding`, `Severity`.
+- `cli.py` & `mcp_server.py` — CLI subcommands (`evaluate`, `kredo-lint`, `veto`, `checklist`, `license`) and stdio MCP server.
+
+### Verification
+
+```bash
+pytest -q
+```
+
+## When NOT to Use
+
+Do not use `kredo-gate` as a runtime network firewall or a substitute for OS-level RBAC and IAM permissions.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
+
 ## License
 
-Licensed under the **Apache-2.0** License. See [LICENSE](LICENSE) for full details.
+Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for details.

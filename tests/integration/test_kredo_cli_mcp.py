@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from kredo_constitution_veto_gate.cli import main as cli_main
-from kredo_constitution_veto_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from kredo_gate.cli import main as cli_main
+from kredo_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 from tests.unit.test_kredo_rules import VALID_GOVERNANCE_PAYLOAD
 
 

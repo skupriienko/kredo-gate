@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for kredo-constitution-veto-gate."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for kredo-gate."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from .engine import (
 from .license_guard import check_license_status
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
-SERVER_NAME = "kredo-constitution-veto-gate-mcp"
-SERVER_VERSION = "0.1.0"
+SERVER_NAME = "kredo-gate-mcp"
+SERVER_VERSION = "0.1.1"
 MAX_PAYLOAD_BYTES = 4 * 1024 * 1024  # 4 MiB payload guard
 
 TOOLS: list[dict[str, Any]] = [

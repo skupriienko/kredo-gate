@@ -1,4 +1,4 @@
-"""CLI entrypoint for kredo-constitution-veto-gate."""
+"""CLI entrypoint for kredo-gate."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from .license_guard import check_license_status
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="kredo-constitution-veto-gate",
+        prog="kredo-gate",
         description="Constitutional Governance, KREDO-LINTER v8.0 & Bicameral Veto Gate",
     )
     sub = parser.add_subparsers(dest="command", required=True)

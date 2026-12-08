@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from kredo_constitution_veto_gate.engine import (
+from kredo_gate.engine import (
     check_bicameral_veto,
     evaluate_constitutional_gate,
 )

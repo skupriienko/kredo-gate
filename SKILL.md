@@ -1,9 +1,9 @@
 ---
-name: kredo-constitution-veto-gate
+name: kredo-gate
 description: OSS Apache-2.0 Constitutional Governance Gate combining KREDO-LINTER v8.0, Project Constitution Charter Verifier, Bicameral Veto Gate, Gettier/Gawande Preflight Checklist, and Gracian-Valet Step-0 Alignment.
 ---
 
-# kredo-constitution-veto-gate
+# kredo-gate
 
 Enforce constitutional governance across agentic proposals with zero runtime dependencies.
 
@@ -11,19 +11,19 @@ Enforce constitutional governance across agentic proposals with zero runtime dep
 
 ```bash
 # Run full constitutional + veto + checklist + alignment evaluation
-kredo-constitution-veto-gate evaluate proposal.json --format json
+kredo-gate evaluate proposal.json --format json
 
 # Lint text/code against KREDO-LINTER v8.0 value-alignment rules
-kredo-constitution-veto-gate kredo-lint artifact.txt
+kredo-gate kredo-lint artifact.txt
 
 # Evaluate Bicameral Separation-of-Powers Veto Gate
-kredo-constitution-veto-gate veto --proposer squad-1 --reviewer qa-gate --approved
+kredo-gate veto --proposer squad-1 --reviewer qa-gate --approved
 
 # Run Gettier/Gawande anti-lucky-pass preflight checklist
-kredo-constitution-veto-gate checklist preflight.json
+kredo-gate checklist preflight.json
 
 # Start MCP stdio JSON-RPC 2.0 server (protocol 2026-07-28)
-kredo-constitution-veto-gate-mcp
+kredo-gate-mcp
 ```
 
 ## Consolidated 5 Pillars

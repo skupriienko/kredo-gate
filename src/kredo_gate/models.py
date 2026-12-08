@@ -1,4 +1,4 @@
-"""Data models for kredo-constitution-veto-gate."""
+"""Data models for kredo-gate."""
 
 from __future__ import annotations
 

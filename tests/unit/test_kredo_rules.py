@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from kredo_constitution_veto_gate.engine import (
+from kredo_gate.engine import (
     check_bicameral_veto,
     check_gracian_step0,
     check_project_constitution,
@@ -10,7 +10,7 @@ from kredo_constitution_veto_gate.engine import (
     lint_kredo_v8,
     prove_gettier_checklist,
 )
-from kredo_constitution_veto_gate.models import GateDecision
+from kredo_gate.models import GateDecision
 
 VALID_GOVERNANCE_PAYLOAD = {
     "artifact_text": "def clean_fn(x: int) -> int:\n    return x + 1\n",

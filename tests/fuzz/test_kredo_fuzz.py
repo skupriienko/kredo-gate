@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from kredo_constitution_veto_gate.engine import (
+from kredo_gate.engine import (
     evaluate_constitutional_gate,
     prove_gettier_checklist,
 )
-from kredo_constitution_veto_gate.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
+from kredo_gate.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
 
 
 def test_fuzz_empty_and_malformed_payloads_never_crash() -> None:

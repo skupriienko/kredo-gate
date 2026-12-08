@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import copy
 
-from kredo_constitution_veto_gate.engine import evaluate_constitutional_gate
+from kredo_gate.engine import evaluate_constitutional_gate
 from tests.unit.test_kredo_rules import VALID_GOVERNANCE_PAYLOAD
 
 
