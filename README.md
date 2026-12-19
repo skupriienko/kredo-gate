@@ -16,6 +16,7 @@ pip install -e . --no-build-isolation --no-deps
 
 ```python
 """Quickstart example for kredo-gate."""
+
 from kredo_gate import (
     GateDecision,
     check_bicameral_veto,
@@ -32,19 +33,23 @@ def main() -> None:
     veto = check_bicameral_veto(proposer="agent-a", reviewer="agent-b", reviewer_approved=True)
     assert veto == ()
 
-    checklist = prove_gettier_checklist({"evidence": ["ci-pass"], "verified": True, "reversible": True})
+    checklist = prove_gettier_checklist(
+        {"evidence": ["ci-pass"], "verified": True, "reversible": True}
+    )
     assert isinstance(checklist, tuple)
 
-    report = evaluate_constitutional_gate({
-        "text": "Verify checksums and run tests.",
-        "proposer": "agent-a",
-        "reviewer": "agent-b",
-        "reviewer_approved": True,
-        "checklist": {"evidence": ["ci-pass"], "verified": True},
-        "constitution": {"require_tests": True},
-        "proposal": {"require_tests": True},
-        "step0": {"goal": "safe release", "reversible": True},
-    })
+    report = evaluate_constitutional_gate(
+        {
+            "text": "Verify checksums and run tests.",
+            "proposer": "agent-a",
+            "reviewer": "agent-b",
+            "reviewer_approved": True,
+            "checklist": {"evidence": ["ci-pass"], "verified": True},
+            "constitution": {"require_tests": True},
+            "proposal": {"require_tests": True},
+            "step0": {"goal": "safe release", "reversible": True},
+        }
+    )
     assert isinstance(report.decision, GateDecision)
     print("kredo-gate quickstart passed:", report.decision.value, report.kredo_score)
 

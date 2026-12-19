@@ -72,8 +72,6 @@ def test_constitution_checklist_and_gracian_helpers() -> None:
         == ()
     )
     assert (
-        check_gracian_step0(
-            {"intent": "fix bug", "reversible": True, "stakeholder_impact": "none"}
-        )
+        check_gracian_step0({"intent": "fix bug", "reversible": True, "stakeholder_impact": "none"})
         == ()
     )
